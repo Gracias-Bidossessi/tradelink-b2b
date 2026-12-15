@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* TRADELINK Design System - Professional B2B Trade Aesthetic */
+    
+    /* Primary - Deep Navy (Trust & Professionalism) */
+    --primary: 210 60% 20%;
+    --primary-foreground: 0 0% 98%;
+    
+    /* Accent - Warm Gold (Premium Trade Feel) */
+    --accent: 38 70% 55%;
+    --accent-foreground: 210 60% 15%;
+    
+    /* Background - Clean Light */
+    --background: 210 20% 98%;
+    --foreground: 210 50% 10%;
+    
+    /* Card - Subtle Elevation */
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+    
+    /* Secondary - Soft Blue Gray */
+    --secondary: 210 25% 93%;
+    --secondary-foreground: 210 50% 15%;
+    
+    /* Muted - Subtle Gray */
+    --muted: 210 20% 95%;
+    --muted-foreground: 210 15% 45%;
+    
+    /* Success - Verified Green */
+    --success: 145 65% 40%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning - Alert Orange */
+    --warning: 35 95% 50%;
+    --warning-foreground: 0 0% 10%;
+    
+    /* Destructive - Error Red */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Border & Input */
+    --border: 210 20% 88%;
+    --input: 210 20% 92%;
+    --ring: 38 70% 55%;
+    
+    /* Radius */
+    --radius: 0.75rem;
+    
+    /* Sidebar */
+    --sidebar-background: 210 60% 15%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 38 70% 55%;
+    --sidebar-primary-foreground: 210 60% 15%;
+    --sidebar-accent: 210 50% 25%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 210 50% 25%;
+    --sidebar-ring: 38 70% 55%;
+    
+    /* Custom Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(210 60% 20%) 0%, hsl(210 50% 30%) 50%, hsl(38 70% 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 70% 55%) 0%, hsl(38 80% 65%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(210 50% 10% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(210 50% 10% / 0.1), 0 2px 4px -2px hsl(210 50% 10% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(210 50% 10% / 0.1), 0 4px 6px -4px hsl(210 50% 10% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(210 50% 10% / 0.1), 0 8px 10px -6px hsl(210 50% 10% / 0.1);
+    --shadow-gold: 0 4px 14px 0 hsl(38 70% 55% / 0.35);
+  }
+
+  .dark {
+    --primary: 210 50% 85%;
+    --primary-foreground: 210 60% 10%;
+    
+    --accent: 38 70% 55%;
+    --accent-foreground: 210 60% 10%;
+    
+    --background: 210 50% 8%;
+    --foreground: 210 20% 95%;
+    
+    --card: 210 45% 12%;
+    --card-foreground: 210 20% 95%;
+    
+    --popover: 210 45% 12%;
+    --popover-foreground: 210 20% 95%;
+    
+    --secondary: 210 40% 18%;
+    --secondary-foreground: 210 20% 95%;
+    
+    --muted: 210 35% 20%;
+    --muted-foreground: 210 15% 60%;
+    
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 210 40% 20%;
+    --input: 210 40% 18%;
+    --ring: 38 70% 55%;
+    
+    --sidebar-background: 210 50% 6%;
+    --sidebar-foreground: 210 20% 92%;
+    --sidebar-primary: 38 70% 55%;
+    --sidebar-primary-foreground: 210 60% 10%;
+    --sidebar-accent: 210 45% 15%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 210 40% 18%;
+    --sidebar-ring: 38 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Mobile-first optimizations */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  
+  /* Low-bandwidth friendly - reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .gold-gradient {
+    background: var(--gradient-gold);
+  }
+  
+  /* Card Hover Effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-xl);
+  }
+  
+  /* Verified Badge */
+  .verified-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-full;
+    background: hsl(var(--success));
+    color: hsl(var(--success-foreground));
+  }
+  
+  /* Status Badges */
+  .status-pending {
+    @apply bg-warning/20 text-warning;
+  }
+  
+  .status-approved {
+    @apply bg-success/20 text-success;
+  }
+  
+  .status-blocked {
+    @apply bg-destructive/20 text-destructive;
+  }
+  
+  /* Mobile Navigation */
+  .mobile-nav {
+    @apply fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Gold Button Glow */
+  .btn-gold {
+    @apply relative overflow-hidden;
+    background: var(--gradient-gold);
+    box-shadow: var(--shadow-gold);
+  }
+  
+  .btn-gold:hover {
+    box-shadow: 0 6px 20px 0 hsl(38 70% 55% / 0.5);
+  }
+  
+  /* Loading Skeleton Animation */
+  .skeleton-pulse {
+    @apply animate-pulse bg-muted rounded;
+  }
+  
+  /* Chat Bubble */
+  .chat-bubble-sent {
+    @apply bg-primary text-primary-foreground rounded-2xl rounded-br-sm;
+  }
+  
+  .chat-bubble-received {
+    @apply bg-secondary text-secondary-foreground rounded-2xl rounded-bl-sm;
+  }
+  
+  /* Safe Area Padding */
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background: var(--gradient-hero);
+  }
+  
+  .text-gold {
+    color: hsl(var(--accent));
+  }
+  
+  /* Hide scrollbar but allow scrolling */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

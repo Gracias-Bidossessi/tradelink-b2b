@@ -1,0 +1,7 @@
+project_id = "fcycclhvvssngeyebyye"
+
+[functions.create-payment]
+verify_jwt = false
+
+[functions.fedapay-webhook]
+verify_jwt = false
