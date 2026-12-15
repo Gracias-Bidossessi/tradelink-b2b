@@ -1,7 +1,8 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "tradelink-b2b",
   "private": true,
   "version": "0.0.0",
+  "description": "TRADELINK-B2B — plateforme de mise en relation commerciale",
   "type": "module",
   "scripts": {
     "dev": "vite",

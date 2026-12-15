@@ -82,7 +82,7 @@ Statut: ${statusLabel[txn.status]?.label || txn.status}
 
 ═══════════════════════════════════════
 TRADELINK - Plateforme B2B
-tradelink-b2b.lovable.app
+gracias-bidossessi.github.io/tradelink-b2b
 ═══════════════════════════════════════
     `.trim();
 
