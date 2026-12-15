@@ -6,12 +6,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Loader2, Moon, Sun, Monitor, Globe, Lock, Palette, Info, ChevronRight, ArrowLeft, MapPin, Shield, MessageSquare, CheckCircle, Users } from 'lucide-react';
 
 export default function Settings() {
   const { theme, language, setTheme, setLanguage, t } = useTheme();
+  const { profile } = useAuth();
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [showAbout, setShowAbout] = useState(false);
   const [passwordForm, setPasswordForm] = useState({
@@ -27,6 +29,11 @@ export default function Settings() {
       return;
     }
 
+    if (!passwordForm.currentPassword) {
+      toast.error('Saisissez votre mot de passe actuel');
+      return;
+    }
+
     if (passwordForm.newPassword.length < 8) {
       toast.error('Password must be at least 8 characters');
       return;
@@ -34,6 +41,15 @@ export default function Settings() {
 
     setIsLoading(true);
     try {
+      if (!profile?.email) throw new Error('Profil indisponible');
+
+      // Revérifie le mot de passe actuel avant d'en choisir un nouveau.
+      const { error: reauthError } = await supabase.auth.signInWithPassword({
+        email: profile.email,
+        password: passwordForm.currentPassword,
+      });
+      if (reauthError) throw new Error('Mot de passe actuel incorrect');
+
       const { error } = await supabase.auth.updateUser({
         password: passwordForm.newPassword,
       });
@@ -260,6 +276,17 @@ export default function Settings() {
               </Button>
             ) : (
               <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="currentPassword">Mot de passe actuel</Label>
+                  <Input
+                    id="currentPassword"
+                    type="password"
+                    value={passwordForm.currentPassword}
+                    onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
+                    placeholder="Votre mot de passe actuel"
+                    autoComplete="current-password"
+                  />
+                </div>
                 <div className="space-y-2">
                   <Label htmlFor="newPassword">New Password</Label>
                   <Input

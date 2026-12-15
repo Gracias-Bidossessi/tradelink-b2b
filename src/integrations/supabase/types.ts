@@ -282,7 +282,6 @@ export type Database = {
       }
       shops: {
         Row: {
-          admin_notes: string | null
           availability: string | null
           banner_url: string | null
           categories: string[] | null
@@ -302,7 +301,6 @@ export type Database = {
           whatsapp_contact: string | null
         }
         Insert: {
-          admin_notes?: string | null
           availability?: string | null
           banner_url?: string | null
           categories?: string[] | null
@@ -322,7 +320,6 @@ export type Database = {
           whatsapp_contact?: string | null
         }
         Update: {
-          admin_notes?: string | null
           availability?: string | null
           banner_url?: string | null
           categories?: string[] | null
@@ -345,7 +342,6 @@ export type Database = {
       }
       supplier_offers: {
         Row: {
-          admin_notes: string | null
           approved: boolean | null
           capacity: number
           country: string | null
@@ -365,7 +361,6 @@ export type Database = {
           video_url: string | null
         }
         Insert: {
-          admin_notes?: string | null
           approved?: boolean | null
           capacity: number
           country?: string | null
@@ -385,7 +380,6 @@ export type Database = {
           video_url?: string | null
         }
         Update: {
-          admin_notes?: string | null
           approved?: boolean | null
           capacity?: number
           country?: string | null

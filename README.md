@@ -26,11 +26,11 @@ npm run build      # build racine (Vercel/Netlify)
 ## Déploiement GitHub Pages
 
 Le site public est servi depuis la branche `gh-pages` (fichiers statiques du dossier `dist/`).
-Le build doit être fait avec le préfixe du dépôt :
+Le script `build:gh` construit avec le préfixe du dépôt et copie `index.html` en `404.html`
+(repli SPA pour les routes profondes) :
 
 ```bash
-npm run build -- --base=/tradelink-b2b/
-cp dist/index.html dist/404.html       # repli SPA pour les routes profondes
+npm run build:gh
 ```
 
 `App.tsx` lit `import.meta.env.BASE_URL` comme `basename` du routeur ; les partages et redirections

@@ -54,6 +54,21 @@ export default function ShopPublic() {
     enabled: !!shop?.owner_id,
   });
 
+  const { data: ownerVerified = false } = useQuery({
+    queryKey: ['shop-owner-verified', shop?.owner_id],
+    enabled: !!shop?.owner_id,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('user_roles')
+        .select('verified')
+        .eq('user_id', shop!.owner_id)
+        .eq('role', 'supplier')
+        .maybeSingle();
+      if (error) throw error;
+      return !!data?.verified;
+    },
+  });
+
   // Compteur de vues de la boutique (fonction SQL SECURITY DEFINER).
   useEffect(() => {
     if (!shop?.slug || viewCounted.current) return;
@@ -209,6 +224,7 @@ export default function ShopPublic() {
                   country: shop.country,
                   profile_image: shop.logo_url,
                 }}
+                verified={!!ownerVerified}
                 onAuthorizedContact={() => handleContact()}
                 onVisitorContact={() => toast.info('Connectez-vous pour contacter cette boutique.')}
               />
