@@ -282,14 +282,15 @@ export default function Messages() {
 
   return (
     <AppLayout>
-      <div className="h-[calc(100vh-4rem-5rem)] md:h-[calc(100vh-4rem)] flex">
+      <div className="container max-w-6xl py-4 md:py-8">
+      <div className="flex h-[calc(100dvh-72px-7rem)] overflow-hidden rounded-[1.75rem] border border-border/70 bg-card shadow-soft md:h-[calc(100dvh-72px-4rem)]">
         {/* Conversations List */}
-        <div className={cn('w-full md:w-80 lg:w-96 border-r border-border flex flex-col', selectedUserId && 'hidden md:flex')}>
-          <div className="p-4 border-b border-border">
-            <h1 className="text-xl font-bold mb-4">Messages</h1>
+        <div className={cn('w-full md:w-80 lg:w-[22rem] border-r border-border/70 bg-background/40 flex flex-col', selectedUserId && 'hidden md:flex')}>
+          <div className="p-5 border-b border-border/70">
+            <h1 className="mb-4 font-heading text-3xl leading-tight text-primary">Messages</h1>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Rechercher..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-10" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input aria-label="Rechercher une conversation" placeholder="Rechercher..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="h-11 rounded-full bg-card pl-10" />
             </div>
           </div>
 
@@ -303,14 +304,14 @@ export default function Messages() {
                 <EmptyState icon={MessageCircle} title="Aucun message" description="Parcourez les offres pour démarrer une conversation." />
               </div>
             ) : (
-              <div className="divide-y divide-border">
+              <div className="divide-y divide-border/60">
                 {filteredConversations.map((conv) => (
                   <button
                     key={conv.user_id}
                     onClick={() => setSelectedUserId(conv.user_id)}
                     className={cn(
-                      'w-full p-4 text-left hover:bg-muted/50 transition-colors flex items-start gap-3',
-                      selectedUserId === conv.user_id && 'bg-muted'
+                      'flex w-full items-start gap-3 border-l-2 border-transparent p-4 text-left transition-colors hover:bg-secondary/50',
+                      selectedUserId === conv.user_id && 'border-accent bg-secondary/70'
                     )}
                   >
                     <Avatar>
@@ -345,8 +346,8 @@ export default function Messages() {
         <div className={cn('flex-1 flex flex-col', !selectedUserId && 'hidden md:flex')}>
           {selectedConv ? (
             <>
-              <div className="p-4 border-b border-border flex items-center gap-3">
-                <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setSelectedUserId(null)}>
+              <div className="flex items-center gap-3 border-b border-border/70 bg-background/40 px-5 py-4">
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Retour aux conversations" onClick={() => setSelectedUserId(null)}>
                   <ArrowLeft className="h-5 w-5" />
                 </Button>
                 <Avatar>
@@ -357,17 +358,17 @@ export default function Messages() {
                 </Avatar>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <h2 className="font-semibold">{selectedConv.company_name || selectedConv.full_name}</h2>
+                    <h2 className="font-heading text-xl leading-tight text-primary">{selectedConv.company_name || selectedConv.full_name}</h2>
                     {selectedConv.verified && <VerifiedBadge size="sm" />}
                   </div>
                 </div>
               </div>
 
-              <ScrollArea className="flex-1 p-4">
+              <ScrollArea className="flex-1 p-4 md:p-6">
                 <div className="space-y-4">
                   {messages.map((msg) => (
                     <div key={msg.id} className={cn('flex', msg.sender_id === user?.id ? 'justify-end' : 'justify-start')}>
-                      <div className={cn('max-w-[80%] px-4 py-2', msg.sender_id === user?.id ? 'chat-bubble-sent' : 'chat-bubble-received')}>
+                      <div className={cn('max-w-[80%] px-4 py-2.5', msg.sender_id === user?.id ? 'chat-bubble-sent' : 'chat-bubble-received')}>
                         {msg.attachment_url && msg.attachment_type === 'image' && (
                           <img src={msg.attachment_url} alt="Image" className="rounded-lg max-w-full mb-2" loading="lazy" />
                         )}
@@ -384,9 +385,9 @@ export default function Messages() {
                 </div>
               </ScrollArea>
 
-              <div className="p-4 border-t border-border">
+              <div className="border-t border-border/70 bg-background/40 p-4">
                 <div className="flex gap-2">
-                  <Button variant="ghost" size="icon" onClick={() => fileInputRef.current?.click()} disabled={isSending}>
+                  <Button variant="ghost" size="icon" aria-label="Envoyer une image" onClick={() => fileInputRef.current?.click()} disabled={isSending}>
                     <ImageIcon className="h-4 w-4" />
                   </Button>
                   <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageSend} className="hidden" />
@@ -395,10 +396,10 @@ export default function Messages() {
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
-                    className="flex-1"
+                    className="h-11 flex-1 rounded-full bg-card"
                     disabled={isSending}
                   />
-                  <Button variant="gold" size="icon" onClick={handleSend} disabled={isSending || !newMessage.trim()}>
+                  <Button variant="gold" size="icon" aria-label="Envoyer le message" onClick={handleSend} disabled={isSending || !newMessage.trim()}>
                     {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                   </Button>
                 </div>
@@ -410,6 +411,7 @@ export default function Messages() {
             </div>
           )}
         </div>
+      </div>
       </div>
     </AppLayout>
   );

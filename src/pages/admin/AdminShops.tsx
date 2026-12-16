@@ -102,11 +102,13 @@ export default function AdminShops() {
 
   return (
     <AppLayout>
-      <div className="container py-6">
-        <div className="flex items-center gap-3 mb-6">
-          <Button variant="ghost" size="sm" onClick={() => navigate('/admin')}><ArrowLeft className="h-4 w-4" /></Button>
-          <Store className="h-6 w-6 text-accent" />
-          <h1 className="text-2xl font-bold">Gestion des boutiques</h1>
+      <div className="container max-w-6xl py-8 md:py-12">
+        <div className="mb-8 flex items-center gap-3">
+          <Button variant="ghost" size="icon" onClick={() => navigate('/admin')} aria-label="Retour à l'administration"><ArrowLeft className="h-4 w-4" /></Button>
+          <div>
+            <p className="eyebrow text-accent">Administration</p>
+            <h1 className="mt-2 font-heading text-4xl leading-[1.05] text-primary">Boutiques</h1>
+          </div>
         </div>
 
         <Card>

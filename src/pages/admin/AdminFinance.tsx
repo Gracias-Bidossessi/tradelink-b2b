@@ -118,16 +118,12 @@ export default function AdminFinance() {
 
   return (
     <AppLayout>
-      <div className="container py-6">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-              <DollarSign className="h-5 w-5 text-primary-foreground" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold">Finance</h1>
-              <p className="text-sm text-muted-foreground">Dashboard financier admin</p>
-            </div>
+      <div className="container max-w-6xl py-8 md:py-12">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-accent">Administration</p>
+            <h1 className="mt-3 font-heading text-4xl leading-[1.05] text-primary md:text-5xl">Finance</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Transactions et commissions de la plateforme.</p>
           </div>
           <Button variant="outline" onClick={exportCSV}>
             <Download className="h-4 w-4 mr-2" />

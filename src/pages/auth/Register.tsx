@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { AppLayout } from '@/components/layout/AppLayout';
+import { AuthShell } from '@/components/auth/AuthShell';
 import { Loader2, Eye, EyeOff, ShoppingBag, Package } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
@@ -84,15 +84,13 @@ export default function Register() {
   };
 
   return (
-    <AppLayout hideNav>
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4 py-8">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <div className="mx-auto w-12 h-12 rounded-xl hero-gradient flex items-center justify-center mb-4">
-              <span className="text-xl font-bold text-white">T</span>
-            </div>
-            <CardTitle className="text-2xl">Créer un compte</CardTitle>
-            <CardDescription>
+    <AuthShell>
+      <div className="w-full max-w-lg">
+        <Card className="w-full border-0 bg-transparent shadow-none">
+          <CardHeader className="space-y-0 px-0 pt-0 text-left">
+            <p className="eyebrow text-accent">Rejoindre TRADELINK</p>
+            <CardTitle className="mt-3 font-heading text-4xl leading-[1.05] text-primary">Créer un compte</CardTitle>
+            <CardDescription className="mt-2 text-sm text-muted-foreground">
               {step === 1
                 ? 'Choisissez votre type de compte pour commencer'
                 : `Inscription en tant que ${role === 'buyer' ? 'Acheteur' : 'Fournisseur'}`}
@@ -100,11 +98,11 @@ export default function Register() {
           </CardHeader>
 
           {step === 1 ? (
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 px-0">
               <button
                 onClick={() => handleRoleSelect('buyer')}
                 className={cn(
-                  'w-full p-6 rounded-xl border-2 border-border hover:border-accent transition-all text-left flex items-start gap-4',
+                  'flex w-full items-start gap-4 rounded-2xl border-2 border-border/80 p-5 text-left transition-all hover:border-accent/60 hover:bg-secondary/30',
                   role === 'buyer' && 'border-accent bg-accent/5'
                 )}
               >
@@ -122,7 +120,7 @@ export default function Register() {
               <button
                 onClick={() => handleRoleSelect('supplier')}
                 className={cn(
-                  'w-full p-6 rounded-xl border-2 border-border hover:border-accent transition-all text-left flex items-start gap-4',
+                  'flex w-full items-start gap-4 rounded-2xl border-2 border-border/80 p-5 text-left transition-all hover:border-accent/60 hover:bg-secondary/30',
                   role === 'supplier' && 'border-accent bg-accent/5'
                 )}
               >
@@ -146,7 +144,7 @@ export default function Register() {
             </CardContent>
           ) : (
             <form onSubmit={handleSubmit}>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 px-0">
                 <div className="space-y-2">
                   <Label htmlFor="fullName">Nom complet</Label>
                   <Input
@@ -234,7 +232,7 @@ export default function Register() {
                   />
                 </div>
               </CardContent>
-              <CardFooter className="flex flex-col gap-4">
+              <CardFooter className="flex flex-col gap-4 px-0">
                 <Button type="submit" className="w-full" variant="gold" disabled={isSubmitting || isAuthLoading}>
                   {isSubmitting || isAuthLoading ? (
                     <>
@@ -259,6 +257,6 @@ export default function Register() {
           )}
         </Card>
       </div>
-    </AppLayout>
+    </AuthShell>
   );
 }

@@ -4,8 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { AppLayout } from '@/components/layout/AppLayout';
+import { AuthShell } from '@/components/auth/AuthShell';
 import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
@@ -74,84 +73,92 @@ export default function Login() {
   };
 
   return (
-    <AppLayout hideNav>
-      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <div className="mx-auto w-12 h-12 rounded-xl hero-gradient flex items-center justify-center mb-4">
-              <span className="text-xl font-bold text-white">T</span>
+    <AuthShell>
+      <div className="w-full max-w-md">
+        <div className="mb-8 lg:hidden">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-primary">
+            <span className="font-heading text-[24px] leading-none text-[hsl(var(--accent-soft))]">T</span>
+          </div>
+        </div>
+
+        <p className="eyebrow text-accent">Accès membre</p>
+        <h1 className="mt-3 font-heading text-4xl leading-[1.05] text-primary">Bienvenue</h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Connectez-vous à votre compte TRADELINK.
+        </p>
+
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <div className="space-y-2">
+            <Label htmlFor="email" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Adresse e-mail
+            </Label>
+            <Input
+              id="email"
+              type="email"
+              placeholder="vous@exemple.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              disabled={isSubmitting || isAuthLoading}
+              autoComplete="email"
+              className="h-12"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="password" className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+              Mot de passe
+            </Label>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                disabled={isSubmitting || isAuthLoading}
+                className="h-12 pr-10"
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
-            <CardTitle className="text-2xl">Bienvenue</CardTitle>
-            <CardDescription>Connectez-vous à votre compte TRADELINK</CardDescription>
-          </CardHeader>
-          <form onSubmit={handleSubmit}>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="email">Adresse e-mail</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="vous@exemple.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  disabled={isSubmitting || isAuthLoading}
-                  autoComplete="email"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="password">Mot de passe</Label>
-                <div className="relative">
-                  <Input
-                    id="password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    disabled={isSubmitting || isAuthLoading}
-                    className="pr-10"
-                    autoComplete="current-password"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleForgotPassword}
-                  disabled={isResetting}
-                  className="text-xs text-accent hover:underline"
-                >
-                  Mot de passe oublié ?
-                </button>
-              </div>
-            </CardContent>
-            <CardFooter className="flex flex-col gap-4">
-              <Button type="submit" className="w-full" variant="gold" disabled={isSubmitting || isAuthLoading}>
-                {isSubmitting || isAuthLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Connexion en cours…
-                  </>
-                ) : (
-                  'Se connecter'
-                )}
-              </Button>
-              <p className="text-sm text-muted-foreground text-center">
-                Pas encore de compte ?{' '}
-                <Link to="/register" className="text-accent font-medium hover:underline">
-                  S'inscrire
-                </Link>
-              </p>
-            </CardFooter>
-          </form>
-        </Card>
+            <button
+              type="button"
+              onClick={handleForgotPassword}
+              disabled={isResetting}
+              className="text-xs font-medium text-accent underline-offset-4 hover:underline"
+            >
+              Mot de passe oublié ?
+            </button>
+          </div>
+
+          <Button type="submit" className="w-full" size="lg" variant="gold" disabled={isSubmitting || isAuthLoading}>
+            {isSubmitting || isAuthLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Connexion en cours…
+              </>
+            ) : (
+              'Se connecter'
+            )}
+          </Button>
+
+          <p className="text-center text-sm text-muted-foreground">
+            Pas encore de compte ?{' '}
+            <Link to="/register" className="font-semibold text-primary underline-offset-4 hover:underline">
+              S'inscrire
+            </Link>
+          </p>
+        </form>
       </div>
-    </AppLayout>
+    </AuthShell>
   );
 }

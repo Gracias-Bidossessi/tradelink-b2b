@@ -217,16 +217,14 @@ export default function AdminDashboard() {
 
   return (
     <AppLayout>
-      <div className="container py-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-            <Shield className="h-5 w-5 text-primary-foreground" />
-          </div>
+      <div className="container max-w-6xl py-8 md:py-12">
+        <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Administration</h1>
-            <p className="text-sm text-muted-foreground">Gestion des utilisateurs et produits</p>
+            <p className="eyebrow text-accent">Administration</p>
+            <h1 className="mt-3 font-heading text-4xl leading-[1.05] text-primary md:text-5xl">Piloter la plateforme</h1>
+            <p className="mt-2 text-sm text-muted-foreground">Gestion des utilisateurs, des offres et des boutiques.</p>
           </div>
-          <div className="flex gap-2 ml-auto">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => navigate('/admin/shops')}>
               <Store className="h-4 w-4 mr-2" />
               Boutiques
@@ -241,14 +239,14 @@ export default function AdminDashboard() {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {stats.map(({ label, value, icon: Icon }) => (
-            <Card key={label}>
-              <CardContent className="p-4">
+            <Card key={label} className="rounded-[1.4rem] border-border/70 shadow-none">
+              <CardContent className="p-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                     <Icon className="h-5 w-5 text-accent" />
                   </div>
                   <div>
-                    <p className="text-2xl font-bold">{value}</p>
+                    <p className="font-heading text-3xl leading-none text-primary">{value}</p>
                     <p className="text-xs text-muted-foreground">{label}</p>
                   </div>
                 </div>
@@ -257,7 +255,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        <Card>
+        <Card className="rounded-[1.5rem] border-border/70 shadow-none">
           <CardContent className="p-0">
             <Tabs value={activeTab} onValueChange={setActiveTab}>
               <TabsList className="m-4 mb-0">

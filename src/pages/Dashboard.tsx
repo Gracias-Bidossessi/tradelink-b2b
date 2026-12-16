@@ -102,12 +102,13 @@ export default function Dashboard() {
 
   return (
     <AppLayout>
-      <div className="container py-6">
+      <div className="container max-w-6xl py-8 md:py-12">
         {/* Welcome Header */}
         <div className="mb-8">
+          <p className="eyebrow mb-3 text-accent">Votre espace</p>
           <div className="flex items-center gap-3 mb-2">
-            <h1 className="text-2xl md:text-3xl font-bold">
-              Bonjour, {profile?.full_name?.split(' ')[0] || 'Utilisateur'}
+            <h1 className="font-heading text-3xl leading-[1.05] text-primary md:text-5xl">
+              Bonjour, {profile?.full_name?.split(' ')[0] || 'Utilisateur'}.
             </h1>
             {isVerifiedSupplier && <VerifiedBadge />}
           </div>
@@ -123,6 +124,7 @@ export default function Dashboard() {
         {isPending && <div className="mb-6"><PendingBanner /></div>}
 
         {/* Quick Actions */}
+        <h2 className="mb-3 font-heading text-2xl text-primary">Raccourcis</h2>
         <div className="grid grid-cols-2 gap-4 mb-8">
           {isBuyer && isApproved && (
             <Button variant="gold" className="h-auto py-4 flex-col gap-2" asChild>
@@ -182,14 +184,14 @@ export default function Dashboard() {
           {(stats || []).map(({ label, value }, index) => {
             const Icon = statIcons[index % statIcons.length];
             return (
-              <Card key={label}>
-                <CardContent className="p-4">
+              <Card key={label} className="rounded-[1.4rem] border-border/70 shadow-none">
+                <CardContent className="p-5">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
                       <Icon className="h-5 w-5 text-accent" />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold">{value}</p>
+                      <p className="font-heading text-3xl leading-none text-primary">{value}</p>
                       <p className="text-xs text-muted-foreground">{label}</p>
                     </div>
                   </div>
@@ -200,10 +202,10 @@ export default function Dashboard() {
         </div>
 
         {/* Activité récente réelle */}
-        <Card>
+        <Card className="rounded-[1.5rem] border-border/70 shadow-none">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle>Activité récente</CardTitle>
+              <CardTitle className="font-heading text-2xl">Activité récente</CardTitle>
               <CardDescription>Vos derniers échanges</CardDescription>
             </div>
             <Button variant="ghost" size="sm" asChild>
@@ -218,7 +220,7 @@ export default function Dashboard() {
             ) : (
               <div className="space-y-3">
                 {recentMessages.map((m) => (
-                  <div key={m.id} className="flex items-start gap-4 p-3 rounded-lg hover:bg-muted/50 transition-colors">
+                  <div key={m.id} className="flex items-start gap-4 rounded-xl p-3 transition-colors hover:bg-secondary/50">
                     <div className="w-2 h-2 rounded-full bg-accent mt-2" />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-sm truncate">{m.message_text}</p>

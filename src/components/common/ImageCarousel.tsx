@@ -7,9 +7,15 @@ interface ImageCarouselProps {
   images: string[];
   className?: string;
   showThumbnails?: boolean;
+  mainImageClass?: string;
 }
 
-export function ImageCarousel({ images, className, showThumbnails = true }: ImageCarouselProps) {
+export function ImageCarousel({
+  images,
+  className,
+  showThumbnails = true,
+  mainImageClass = 'h-48 sm:h-64',
+}: ImageCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -56,7 +62,7 @@ export function ImageCarousel({ images, className, showThumbnails = true }: Imag
         <img
           src={images[0]}
           alt="Product"
-          className="w-full h-full object-cover cursor-pointer"
+          className={cn('w-full object-cover cursor-pointer', mainImageClass)}
           onClick={() => setIsFullscreen(true)}
         />
         {isFullscreen && (
@@ -73,14 +79,14 @@ export function ImageCarousel({ images, className, showThumbnails = true }: Imag
   return (
     <div className={cn('relative', className)}>
       {/* Main Carousel */}
-      <div className="overflow-hidden rounded-lg" ref={emblaRef}>
+      <div className="overflow-hidden rounded-[inherit]" ref={emblaRef}>
         <div className="flex">
           {images.map((image, index) => (
             <div key={index} className="flex-none w-full min-w-0">
               <img
                 src={image}
                 alt={`Product ${index + 1}`}
-                className="w-full h-48 sm:h-64 object-cover cursor-pointer"
+                className={cn('w-full object-cover cursor-pointer', mainImageClass)}
                 onClick={() => setIsFullscreen(true)}
               />
             </div>

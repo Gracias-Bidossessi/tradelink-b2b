@@ -5,13 +5,12 @@ import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { SocialShareButtons } from '@/components/common/SocialShareButtons';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Store, MapPin, Share2, Package, ImageIcon } from 'lucide-react';
+import { Store, MapPin, Share2, Package, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { ProtectedActionButton } from '@/components/common/ProtectedActionButton';
 import { PublicProductCard } from '@/components/product/PublicProductCard';
@@ -106,10 +105,12 @@ export default function ShopPublic() {
   if (isError) {
     return (
       <AppLayout>
-        <div className="container py-20 text-center space-y-4">
-          <Store className="h-16 w-16 text-muted-foreground mx-auto" />
-          <h1 className="text-2xl font-bold">Impossible de charger cette boutique</h1>
-          <p className="text-muted-foreground">Une erreur est survenue. Vérifiez votre connexion puis réessayez.</p>
+        <div className="container max-w-2xl space-y-4 py-20 text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
+            <Store className="h-6 w-6 text-muted-foreground" />
+          </span>
+          <h1 className="font-heading text-3xl text-primary">Impossible de charger cette boutique</h1>
+          <p className="text-sm text-muted-foreground">Une erreur est survenue. Vérifiez votre connexion puis réessayez.</p>
           <Button onClick={() => void refetch()}>Réessayer</Button>
         </div>
       </AppLayout>
@@ -119,11 +120,13 @@ export default function ShopPublic() {
   if (!shop) {
     return (
       <AppLayout>
-        <div className="container py-20 text-center">
-          <Store className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-          <h1 className="text-2xl font-bold mb-2">Boutique introuvable</h1>
-          <p className="text-muted-foreground mb-4">Cette boutique n'existe pas ou n'est pas encore publiée.</p>
-          <Button asChild><Link to="/">Retour à l'accueil</Link></Button>
+        <div className="container max-w-2xl py-20 text-center">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-secondary">
+            <Store className="h-6 w-6 text-muted-foreground" />
+          </span>
+          <h1 className="mt-4 font-heading text-3xl text-primary">Boutique introuvable</h1>
+          <p className="mt-3 text-sm text-muted-foreground">Cette boutique n'existe pas ou n'est pas encore publiée.</p>
+          <Button asChild className="mt-5"><Link to="/">Retour à l'accueil</Link></Button>
         </div>
       </AppLayout>
     );
@@ -131,6 +134,8 @@ export default function ShopPublic() {
 
   const pageUrl = `${window.location.origin}${import.meta.env.BASE_URL}shops/${shop.slug}`;
   const shopImage = shop.banner_url || shop.logo_url;
+  const categories = (shop.categories as string[] | null) || [];
+  const location = [shop.city, shop.country].filter(Boolean).join(', ');
 
   return (
     <AppLayout>
@@ -148,89 +153,129 @@ export default function ShopPublic() {
         <meta name="twitter:description" content={shop.description || `Boutique ${shop.name} sur TRADELINK`} />
         {shopImage && <meta name="twitter:image" content={shopImage} />}
       </Helmet>
-      {/* Banner */}
-      <div className="relative h-48 md:h-64 bg-muted">
+
+      {/* Bannière */}
+      <div className="relative h-56 overflow-hidden bg-primary md:h-80">
         {shop.banner_url ? (
-          <img src={shop.banner_url} alt="Bannière" className="w-full h-full object-cover" />
+          <img src={shop.banner_url} alt={`Bannière de ${shop.name}`} className="h-full w-full object-cover" />
         ) : (
-          <div className="w-full h-full hero-gradient opacity-30" />
+          <div className="h-full w-full hero-gradient" aria-hidden="true" />
         )}
+        <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent" aria-hidden="true" />
       </div>
 
-      <div className="container -mt-12 relative z-10 pb-8">
-        {/* Shop Header */}
-        <div className="flex flex-col sm:flex-row gap-4 items-start mb-8">
-          <div className="w-24 h-24 rounded-xl border-4 border-card bg-card overflow-hidden shadow-lg flex-shrink-0">
-            {shop.logo_url ? (
-              <img src={shop.logo_url} alt={shop.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-muted"><Store className="h-10 w-10 text-muted-foreground" /></div>
-            )}
-          </div>
-          <div className="flex-1 pt-2">
-            <h1 className="text-2xl md:text-3xl font-bold">{shop.name}</h1>
-            {(shop.city || shop.country) && (
-              <p className="text-muted-foreground flex items-center gap-1 mt-1">
-                <MapPin className="h-4 w-4" />
-                {[shop.city, shop.country].filter(Boolean).join(', ')}
-              </p>
-            )}
-            {shop.categories && (shop.categories as string[]).length > 0 && (
-              <div className="flex flex-wrap gap-1 mt-2">
-                {(shop.categories as string[]).map(c => <Badge key={c} variant="outline" className="text-xs">{c}</Badge>)}
+      <div className="container relative z-10 pb-14">
+        {/* En-tête boutique */}
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end">
+            <div className="-mt-14 h-28 w-28 shrink-0 overflow-hidden rounded-[1.75rem] border-4 border-background bg-card shadow-lg md:-mt-16">
+              {shop.logo_url ? (
+                <img src={shop.logo_url} alt={shop.name} className="h-full w-full object-cover" />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center bg-secondary">
+                  <Store className="h-10 w-10 text-muted-foreground" />
+                </div>
+              )}
+            </div>
+            <div className="pb-1">
+              <div className="flex flex-wrap items-center gap-2">
+                {ownerVerified ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-success">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Boutique vérifiée
+                  </span>
+                ) : (
+                  <span className="eyebrow text-accent">Boutique</span>
+                )}
               </div>
-            )}
+              <h1 className="mt-2 font-heading text-4xl leading-[1.05] text-primary md:text-5xl">
+                {shop.name}
+              </h1>
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                {location && (
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="h-4 w-4" />
+                    {location}
+                  </span>
+                )}
+                {categories.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {categories.map((c) => (
+                      <Badge key={c} variant="outline" className="rounded-full border-border/80 text-[10px] font-medium">
+                        {c}
+                      </Badge>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
-          <div className="flex gap-2 w-full sm:w-auto">
+
+          <div className="flex flex-wrap gap-2">
             <ProtectedActionButton
-              label="Contacter"
-              className="flex-1 sm:flex-none"
+              label="Contacter la boutique"
+              size="lg"
               onAuthorizedClick={handleContact}
               onVisitorClick={() => toast.info('Connectez-vous pour contacter cette boutique.')}
               visitorMessage="Connectez-vous pour contacter cette boutique."
               pendingMessage="Confirmez votre compte pour contacter cette boutique."
             />
-            <Button variant="outline" onClick={() => setShowShare(true)}>
+            <Button variant="outline" size="icon" onClick={() => setShowShare(true)} aria-label="Partager cette boutique">
               <Share2 className="h-4 w-4" />
             </Button>
           </div>
         </div>
 
-        {/* Description */}
         {shop.description && (
-          <Card className="mb-8">
-            <CardContent className="p-6">
-              <p className="text-muted-foreground whitespace-pre-line">{shop.description}</p>
-            </CardContent>
-          </Card>
-        )}
-
-        {/* Products Grid */}
-        <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
-          <Package className="h-5 w-5" /> Produits ({products?.length || 0})
-        </h2>
-
-        {!products || products.length === 0 ? (
-          <Card><CardContent className="p-8 text-center text-muted-foreground">Aucun produit publié pour le moment.</CardContent></Card>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {products.map((p) => (
-              <PublicProductCard
-                key={p.id}
-                offer={{ ...p, user_id: shop.owner_id }}
-                supplier={{
-                  company_name: shop.name,
-                  city: shop.city,
-                  country: shop.country,
-                  profile_image: shop.logo_url,
-                }}
-                verified={!!ownerVerified}
-                onAuthorizedContact={() => handleContact()}
-                onVisitorContact={() => toast.info('Connectez-vous pour contacter cette boutique.')}
-              />
-            ))}
+          <div className="mt-8 max-w-3xl rounded-[1.4rem] border border-border/70 bg-card p-6">
+            <p className="whitespace-pre-line text-sm leading-7 text-muted-foreground md:text-[15px]">
+              {shop.description}
+            </p>
           </div>
         )}
+
+        {/* Produits */}
+        <div className="mt-14">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-accent">La sélection</p>
+              <h2 className="mt-2 font-heading text-3xl text-primary md:text-4xl">
+                Produits
+                <span className="ml-2 align-middle font-sans text-sm font-medium text-muted-foreground">
+                  {products?.length || 0}
+                </span>
+              </h2>
+            </div>
+          </div>
+
+          {!products || products.length === 0 ? (
+            <div className="rounded-[1.75rem] border border-dashed border-border bg-card/60 px-6 py-16 text-center">
+              <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-secondary">
+                <Package className="h-5 w-5 text-muted-foreground" />
+              </span>
+              <p className="mt-4 font-heading text-2xl text-primary">Aucun produit publié pour le moment.</p>
+              <p className="mt-2 text-sm text-muted-foreground">Cette boutique prépare sa sélection.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((p) => (
+                <PublicProductCard
+                  key={p.id}
+                  offer={{ ...p, user_id: shop.owner_id }}
+                  supplier={{
+                    company_name: shop.name,
+                    city: shop.city,
+                    country: shop.country,
+                    profile_image: shop.logo_url,
+                  }}
+                  verified={!!ownerVerified}
+                  onAuthorizedContact={() => handleContact()}
+                  onVisitorContact={() => toast.info('Connectez-vous pour contacter cette boutique.')}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Share Dialog */}
