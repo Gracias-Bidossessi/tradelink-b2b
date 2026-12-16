@@ -7,7 +7,11 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "1rem",
+      padding: {
+        DEFAULT: "1.25rem",
+        sm: "1.5rem",
+        lg: "2rem",
+      },
       screens: {
         sm: "640px",
         md: "768px",
@@ -76,8 +80,8 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        heading: ["Inter", "system-ui", "sans-serif"],
+        sans: ['"Manrope Variable"', '"Manrope"', "ui-sans-serif", "system-ui", "sans-serif"],
+        heading: ['"Fraunces Variable"', '"Fraunces"', "Georgia", '"Times New Roman"', "serif"],
       },
       keyframes: {
         "accordion-down": {
@@ -114,7 +118,8 @@ export default {
         "pulse-soft": "pulse-soft 2s ease-in-out infinite",
       },
       boxShadow: {
-        "gold": "0 4px 14px 0 hsl(38 70% 55% / 0.35)",
+        "gold": "var(--shadow-gold)",
+        "soft": "var(--shadow-soft)",
       },
     },
   },

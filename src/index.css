@@ -4,116 +4,115 @@
 
 @layer base {
   :root {
-    /* TRADELINK Design System - Professional B2B Trade Aesthetic */
-    
-    /* Primary - Deep Navy (Trust & Professionalism) */
-    --primary: 210 60% 20%;
-    --primary-foreground: 0 0% 98%;
-    
-    /* Accent - Warm Gold (Premium Trade Feel) */
-    --accent: 38 70% 55%;
-    --accent-foreground: 210 60% 15%;
-    
-    /* Background - Clean Light */
-    --background: 210 20% 98%;
-    --foreground: 210 50% 10%;
-    
-    /* Card - Subtle Elevation */
-    --card: 0 0% 100%;
-    --card-foreground: 210 50% 10%;
-    
-    /* Popover */
-    --popover: 0 0% 100%;
-    --popover-foreground: 210 50% 10%;
-    
-    /* Secondary - Soft Blue Gray */
-    --secondary: 210 25% 93%;
-    --secondary-foreground: 210 50% 15%;
-    
-    /* Muted - Subtle Gray */
-    --muted: 210 20% 95%;
-    --muted-foreground: 210 15% 45%;
-    
-    /* Success - Verified Green */
-    --success: 145 65% 40%;
-    --success-foreground: 0 0% 100%;
-    
-    /* Warning - Alert Orange */
-    --warning: 35 95% 50%;
-    --warning-foreground: 0 0% 10%;
-    
-    /* Destructive - Error Red */
-    --destructive: 0 75% 55%;
-    --destructive-foreground: 0 0% 98%;
-    
-    /* Border & Input */
-    --border: 210 20% 88%;
-    --input: 210 20% 92%;
-    --ring: 38 70% 55%;
-    
-    /* Radius */
-    --radius: 0.75rem;
-    
-    /* Sidebar */
-    --sidebar-background: 210 60% 15%;
-    --sidebar-foreground: 210 20% 92%;
-    --sidebar-primary: 38 70% 55%;
-    --sidebar-primary-foreground: 210 60% 15%;
-    --sidebar-accent: 210 50% 25%;
-    --sidebar-accent-foreground: 210 20% 92%;
-    --sidebar-border: 210 50% 25%;
-    --sidebar-ring: 38 70% 55%;
-    
-    /* Custom Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(210 60% 20%) 0%, hsl(210 50% 30%) 50%, hsl(38 70% 55%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 20% 98%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(38 70% 55%) 0%, hsl(38 80% 65%) 100%);
-    
-    /* Shadows */
-    --shadow-sm: 0 1px 2px 0 hsl(210 50% 10% / 0.05);
-    --shadow-md: 0 4px 6px -1px hsl(210 50% 10% / 0.1), 0 2px 4px -2px hsl(210 50% 10% / 0.1);
-    --shadow-lg: 0 10px 15px -3px hsl(210 50% 10% / 0.1), 0 4px 6px -4px hsl(210 50% 10% / 0.1);
-    --shadow-xl: 0 20px 25px -5px hsl(210 50% 10% / 0.1), 0 8px 10px -6px hsl(210 50% 10% / 0.1);
-    --shadow-gold: 0 4px 14px 0 hsl(38 70% 55% / 0.35);
+    /* TRADELINK — « Maison de commerce contemporaine »
+       ivoire chaud, encre profonde, laiton, vert confiance */
+    --background: 38 33% 96%;
+    --foreground: 202 48% 13%;
+
+    --card: 40 42% 99%;
+    --card-foreground: 202 48% 13%;
+
+    --popover: 40 42% 99%;
+    --popover-foreground: 202 48% 13%;
+
+    --primary: 203 55% 16%;
+    --primary-foreground: 40 33% 96%;
+
+    --secondary: 36 24% 90%;
+    --secondary-foreground: 203 50% 16%;
+
+    --muted: 36 22% 92%;
+    --muted-foreground: 202 14% 42%;
+
+    --accent: 36 55% 37%;
+    --accent-foreground: 203 55% 12%;
+    --accent-soft: 38 52% 66%;
+
+    --success: 160 42% 30%;
+    --success-foreground: 40 33% 97%;
+
+    --warning: 33 82% 45%;
+    --warning-foreground: 38 40% 10%;
+
+    --destructive: 4 58% 44%;
+    --destructive-foreground: 40 33% 97%;
+
+    --border: 36 20% 82%;
+    --input: 36 20% 85%;
+    --ring: 36 55% 37%;
+
+    --radius: 0.85rem;
+
+    --sidebar-background: 203 55% 13%;
+    --sidebar-foreground: 40 33% 94%;
+    --sidebar-primary: 38 52% 66%;
+    --sidebar-primary-foreground: 203 55% 12%;
+    --sidebar-accent: 203 40% 21%;
+    --sidebar-accent-foreground: 40 25% 92%;
+    --sidebar-border: 203 32% 24%;
+    --sidebar-ring: 38 52% 66%;
+
+    /* Dégradé de l'en-tête / du hero : encre profonde, lumière latérale. */
+    --gradient-hero: linear-gradient(118deg, hsl(203 60% 11%) 0%, hsl(202 52% 16%) 48%, hsl(190 34% 22%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 52% 50%) 0%, hsl(41 60% 63%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(40 42% 99%) 0%, hsl(38 33% 96%) 100%);
+
+    /* Ombres chaudes, jamais dures. */
+    --shadow-sm: 0 1px 2px 0 hsl(203 50% 12% / 0.05);
+    --shadow-md: 0 12px 30px -20px hsl(203 50% 12% / 0.28);
+    --shadow-lg: 0 24px 50px -30px hsl(203 50% 12% / 0.32);
+    --shadow-xl: 0 40px 80px -48px hsl(203 50% 12% / 0.42);
+    --shadow-soft: 0 26px 70px -44px hsl(203 50% 12% / 0.38);
+    --shadow-gold: 0 14px 28px -16px hsl(36 55% 28% / 0.75);
+
+    --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
   }
 
   .dark {
-    --primary: 210 50% 85%;
-    --primary-foreground: 210 60% 10%;
-    
-    --accent: 38 70% 55%;
-    --accent-foreground: 210 60% 10%;
-    
-    --background: 210 50% 8%;
-    --foreground: 210 20% 95%;
-    
-    --card: 210 45% 12%;
-    --card-foreground: 210 20% 95%;
-    
-    --popover: 210 45% 12%;
-    --popover-foreground: 210 20% 95%;
-    
-    --secondary: 210 40% 18%;
-    --secondary-foreground: 210 20% 95%;
-    
-    --muted: 210 35% 20%;
-    --muted-foreground: 210 15% 60%;
-    
-    --destructive: 0 65% 50%;
-    --destructive-foreground: 0 0% 98%;
-    
-    --border: 210 40% 20%;
-    --input: 210 40% 18%;
-    --ring: 38 70% 55%;
-    
-    --sidebar-background: 210 50% 6%;
-    --sidebar-foreground: 210 20% 92%;
-    --sidebar-primary: 38 70% 55%;
-    --sidebar-primary-foreground: 210 60% 10%;
-    --sidebar-accent: 210 45% 15%;
-    --sidebar-accent-foreground: 210 20% 92%;
-    --sidebar-border: 210 40% 18%;
-    --sidebar-ring: 38 70% 55%;
+    --background: 203 36% 8%;
+    --foreground: 40 25% 93%;
+
+    --card: 203 30% 11%;
+    --card-foreground: 40 25% 93%;
+
+    --popover: 203 30% 11%;
+    --popover-foreground: 40 25% 93%;
+
+    --primary: 40 30% 92%;
+    --primary-foreground: 203 40% 10%;
+
+    --secondary: 203 24% 16%;
+    --secondary-foreground: 40 20% 92%;
+
+    --muted: 203 24% 14%;
+    --muted-foreground: 38 12% 63%;
+
+    --accent: 38 52% 62%;
+    --accent-foreground: 203 50% 10%;
+    --accent-soft: 38 52% 66%;
+
+    --success: 158 40% 48%;
+    --success-foreground: 203 40% 8%;
+
+    --warning: 35 85% 58%;
+    --warning-foreground: 38 40% 8%;
+
+    --destructive: 4 62% 56%;
+    --destructive-foreground: 40 25% 96%;
+
+    --border: 203 20% 22%;
+    --input: 203 20% 22%;
+    --ring: 38 52% 62%;
+
+    --sidebar-background: 203 42% 6%;
+    --sidebar-foreground: 40 20% 92%;
+    --sidebar-primary: 38 52% 62%;
+    --sidebar-primary-foreground: 203 45% 10%;
+    --sidebar-accent: 203 30% 14%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 203 26% 19%;
+    --sidebar-ring: 38 52% 62%;
   }
 }
 
@@ -122,18 +121,28 @@
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
-  
-  /* Mobile-first optimizations */
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
   }
-  
-  /* Low-bandwidth friendly - reduce motion */
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    font-feature-settings: "ss01" 1, "cv11" 1, "calt" 1;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.22);
+  }
+
+  /* Mobile-first optimizations */
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after {
       animation-duration: 0.01ms !important;
@@ -144,103 +153,113 @@
 }
 
 @layer components {
-  /* Hero Section Styles */
   .hero-gradient {
     background: var(--gradient-hero);
   }
-  
+
   .gold-gradient {
     background: var(--gradient-gold);
   }
-  
-  /* Card Hover Effect */
+
+  /* Effet de carte « papier » : l'ombre n'apparaît qu'au survol. */
   .card-hover {
     @apply transition-all duration-300 ease-out;
-    box-shadow: var(--shadow-md);
   }
-  
+
   .card-hover:hover {
     @apply -translate-y-1;
-    box-shadow: var(--shadow-xl);
+    box-shadow: var(--shadow-soft);
   }
-  
-  /* Verified Badge */
+
   .verified-badge {
     @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-full;
     background: hsl(var(--success));
     color: hsl(var(--success-foreground));
   }
-  
-  /* Status Badges */
+
   .status-pending {
     @apply bg-warning/20 text-warning;
   }
-  
+
   .status-approved {
     @apply bg-success/20 text-success;
   }
-  
+
   .status-blocked {
     @apply bg-destructive/20 text-destructive;
   }
-  
-  /* Mobile Navigation */
+
   .mobile-nav {
-    @apply fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border;
+    @apply fixed bottom-0 left-0 right-0 z-50 border-t border-border/70 bg-card/95 backdrop-blur-xl;
     padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -24px 50px -30px hsl(203 50% 12% / 0.3);
   }
-  
-  /* Gold Button Glow */
+
   .btn-gold {
     @apply relative overflow-hidden;
     background: var(--gradient-gold);
     box-shadow: var(--shadow-gold);
   }
-  
+
   .btn-gold:hover {
-    box-shadow: 0 6px 20px 0 hsl(38 70% 55% / 0.5);
+    filter: brightness(1.05);
+    box-shadow: 0 16px 32px -16px hsl(36 55% 28% / 0.8);
   }
-  
-  /* Loading Skeleton Animation */
+
   .skeleton-pulse {
     @apply animate-pulse bg-muted rounded;
   }
-  
-  /* Chat Bubble */
+
   .chat-bubble-sent {
     @apply bg-primary text-primary-foreground rounded-2xl rounded-br-sm;
   }
-  
+
   .chat-bubble-received {
     @apply bg-secondary text-secondary-foreground rounded-2xl rounded-bl-sm;
   }
-  
-  /* Safe Area Padding */
+
   .safe-top {
     padding-top: env(safe-area-inset-top);
   }
-  
+
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
 @layer utilities {
-  /* Text Gradient */
   .text-gradient {
     @apply bg-clip-text text-transparent;
     background: var(--gradient-hero);
   }
-  
+
   .text-gold {
     color: hsl(var(--accent));
   }
-  
-  /* Hide scrollbar but allow scrolling */
+
+  .text-accent-soft {
+    color: hsl(var(--accent-soft));
+  }
+
+  /* Surtitre éditorial, réutilisable sur les sections. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Petite grille de papier pour les fonds clairs. */
+  .paper-grid {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
-  
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

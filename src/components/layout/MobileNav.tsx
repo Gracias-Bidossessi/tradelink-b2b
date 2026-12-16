@@ -29,14 +29,15 @@ export function MobileNav() {
               key={path}
               to={path}
               className={cn(
-                'flex flex-col items-center gap-1 px-3 py-2 rounded-lg transition-colors min-w-[60px]',
+                'relative flex min-w-[60px] flex-col items-center gap-1 rounded-lg px-3 py-2 transition-colors',
                 isActive 
-                  ? 'text-accent' 
+                  ? 'text-primary' 
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              <Icon className={cn('h-5 w-5', isActive && 'text-accent')} />
-              <span className="text-xs font-medium">{label}</span>
+              <Icon className={cn('h-[18px] w-[18px]', isActive && 'text-primary')} />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.08em]">{label}</span>
+              {isActive && <span className="absolute bottom-0.5 h-0.5 w-4 rounded-full bg-accent" />}
             </Link>
           );
         })}
