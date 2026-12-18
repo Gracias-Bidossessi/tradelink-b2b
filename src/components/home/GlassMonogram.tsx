@@ -279,7 +279,7 @@ export function GlassMonogram({ progressRef, className }: GlassMonogramProps) {
           void start();
         }
       },
-      { threshold: 0.12 },
+      { rootMargin: '320px' },
     );
     trigger.observe(host);
 
